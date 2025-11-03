@@ -2,8 +2,15 @@
 #include <WiFiClientSecure.h>
 #include <UniversalTelegramBot.h>
 
+#define LED_PIN 27
+
+// smol btn
+//#define BTN_PIN 32
+// big click btn
+#define BTN_PIN 33
+
 #define WIFI_SSID ""
-#define WIFI_PASSWORD "!"
+#define WIFI_PASSWORD ""
 
 // Telegram BOT Token (Get from Botfather)
 #define BOT_TOKEN ""
@@ -58,9 +65,9 @@ int lastchange = 0;
 
 void setup() {
   Serial.begin(115200);
-  pinMode(27, OUTPUT);
-  pinMode(32, INPUT);
-  attachInterrupt(digitalPinToInterrupt(32), buttonpress, CHANGE);
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BTN_PIN, INPUT);
+  attachInterrupt(digitalPinToInterrupt(BTN_PIN), buttonpress, CHANGE);
 
   Serial.println();
 
@@ -72,21 +79,21 @@ void setup() {
   {
     Serial.print(".");
     ledstate = !ledstate;
-    digitalWrite(27, ledstate);
+    digitalWrite(LED_PIN, ledstate);
     delay(500);
   }
   Serial.print("\nWiFi connected. IP address: ");
   Serial.println(WiFi.localIP());
   ledstate = LOW;
-  digitalWrite(27, LOW);
+  digitalWrite(LED_PIN, LOW);
   delay(200);
-  digitalWrite(27, HIGH);
+  digitalWrite(LED_PIN, HIGH);
   delay(200);
-  digitalWrite(27, LOW);
+  digitalWrite(LED_PIN, LOW);
   delay(200);
-  digitalWrite(27, HIGH);
+  digitalWrite(LED_PIN, HIGH);
   delay(200);
-  digitalWrite(27, LOW);
+  digitalWrite(LED_PIN, LOW);
   delay(200);
 }
 
@@ -161,7 +168,7 @@ void loop() {
 //      Serial.println(blink_delay_ms);
       lastchange = 0;
       ledstate = !ledstate;
-      digitalWrite(27, ledstate);
+      digitalWrite(LED_PIN, ledstate);
     }
   }
   lastchange += loop_interval;
